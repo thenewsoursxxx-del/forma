@@ -25,12 +25,16 @@
         window.formaTelegramReady = new Promise((resolve) => {
           const sdk = document.createElement('script')
           sdk.src = 'https://telegram.org/js/telegram-web-app.js?65'
-          sdk.onload = sdk.onerror = () => resolve()
+          sdk.onload = () => resolve()
+          sdk.onerror = () => {
+            sdk.dataset.failed = 'true'
+            resolve()
+          }
           document.head.append(sdk)
         })
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-Cn6gJmay.js"></script>
+    <script type="module" crossorigin src="./assets/index-wIhDu_6R.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BT4f8ZvQ.css">
   </head>
   <body>
